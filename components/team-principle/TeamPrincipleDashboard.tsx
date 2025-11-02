@@ -27,6 +27,7 @@ import HostMessagesPage from '../host/HostMessagesPage';
 interface TeamPrincipleDashboardProps {
   user: User;
   onLogout: () => void;
+  onSwitchDashboard: () => void;
 }
 
 export type TeamPrincipleView = 'events' | 'team' | 'notifications' | 'messages' | 'more';
@@ -66,7 +67,7 @@ const getTitleForView = (view: AllTeamPrincipleViews) => {
     return titles[view] || 'Dashboard';
 }
 
-const TeamPrincipleDashboard: React.FC<TeamPrincipleDashboardProps> = ({ user, onLogout }) => {
+const TeamPrincipleDashboard: React.FC<TeamPrincipleDashboardProps> = ({ user, onLogout, onSwitchDashboard }) => {
   const [activeView, setActiveView] = useState<AllTeamPrincipleViews>('events');
   const [selectedSubEvent, setSelectedSubEvent] = useState<Event | null>(null);
 
@@ -165,6 +166,7 @@ const TeamPrincipleDashboard: React.FC<TeamPrincipleDashboardProps> = ({ user, o
         activeView={activeView} 
         setActiveView={setActiveView} 
         event={event} 
+        onSwitchDashboard={onSwitchDashboard}
         className="hidden lg:flex"
       />
       <div className="flex-1 flex flex-col h-full overflow-hidden">
@@ -205,7 +207,7 @@ const TeamPrincipleDashboard: React.FC<TeamPrincipleDashboardProps> = ({ user, o
                       <div className="w-full flex-shrink-0 h-full overflow-y-auto"><TeamPrincipleTeamPage event={event} user={user} /></div>
                       <div className="w-full flex-shrink-0 h-full overflow-y-auto"><HostNotificationsPage /></div>
                       <div className="w-full flex-shrink-0 h-full overflow-y-auto"><HostMessagesPage /></div>
-                      <div className="w-full flex-shrink-0 h-full overflow-y-auto"><TeamPrincipleMorePage onNavigate={setActiveView} onLogout={onLogout} /></div>
+                      <div className="w-full flex-shrink-0 h-full overflow-y-auto"><TeamPrincipleMorePage onNavigate={setActiveView} onLogout={onLogout} onSwitchDashboard={onSwitchDashboard} /></div>
                   </div>
               </div>
             )}

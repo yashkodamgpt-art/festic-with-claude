@@ -1,12 +1,13 @@
 import React from 'react';
 import type { User } from '../types';
-import { HomeIcon, SearchIcon, ImageIcon, BellIcon, MailIcon, PlusSquareIcon } from './IconComponents';
+import { HomeIcon, SearchIcon, ImageIcon, BellIcon, MailIcon, PlusSquareIcon, SwitchIcon } from './IconComponents';
 
 interface HostNavRailProps {
   user: User;
   onLogout: () => void;
   activeView: string;
   setActiveView: (view: any) => void;
+  onSwitchDashboard: () => void;
 }
 
 const navItems = [
@@ -17,7 +18,7 @@ const navItems = [
     { id: 'messages', label: 'Messages', icon: MailIcon },
 ];
 
-const HostNavRail: React.FC<HostNavRailProps> = ({ user, onLogout, activeView, setActiveView }) => {
+const HostNavRail: React.FC<HostNavRailProps> = ({ user, onLogout, activeView, setActiveView, onSwitchDashboard }) => {
   return (
     <nav className="w-64 h-full bg-surface border-r border-border flex flex-col flex-shrink-0">
       <div className="p-6">
@@ -28,9 +29,17 @@ const HostNavRail: React.FC<HostNavRailProps> = ({ user, onLogout, activeView, s
       </div>
 
       <div className="px-4 flex-grow">
-        <button className="w-full mb-6 flex items-center justify-center px-4 py-3 text-sm font-medium text-white bg-primary rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface focus:ring-primary transition-all">
+        <button className="w-full mb-4 flex items-center justify-center px-4 py-3 text-sm font-medium text-white bg-primary rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface focus:ring-primary transition-all">
             <PlusSquareIcon className="w-5 h-5 mr-2" />
             Create Event
+        </button>
+
+         <button 
+            onClick={onSwitchDashboard}
+            className="w-full mb-4 flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-md text-text-secondary bg-background hover:bg-border"
+        >
+            <SwitchIcon className="w-5 h-5 mr-2" />
+            Switch Dashboard
         </button>
 
         <ul className="space-y-2">

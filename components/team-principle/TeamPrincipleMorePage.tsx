@@ -7,12 +7,15 @@ import {
     FileTextIcon,
     MegaphoneIcon,
     AlertTriangleIcon,
-    ChevronLeftIcon
+    ChevronLeftIcon,
+    SwitchIcon,
+    LogoutIcon
 } from '../IconComponents';
 
 interface TeamPrincipleMorePageProps {
   onNavigate: (view: AllTeamPrincipleViews) => void;
   onLogout: () => void;
+  onSwitchDashboard: () => void;
 }
 
 const navItems = [
@@ -24,7 +27,7 @@ const navItems = [
     { id: 'incident-report', label: 'Incident Report', icon: AlertTriangleIcon },
 ];
 
-const TeamPrincipleMorePage: React.FC<TeamPrincipleMorePageProps> = ({ onNavigate, onLogout }) => {
+const TeamPrincipleMorePage: React.FC<TeamPrincipleMorePageProps> = ({ onNavigate, onLogout, onSwitchDashboard }) => {
   return (
     <div className="p-4 animate-fade-in">
         <header className="mb-8 hidden md:block">
@@ -33,6 +36,13 @@ const TeamPrincipleMorePage: React.FC<TeamPrincipleMorePageProps> = ({ onNavigat
         </header>
 
         <div className="space-y-3">
+            <button 
+                onClick={onSwitchDashboard}
+                className="w-full flex items-center p-4 text-left bg-surface rounded-lg border border-border hover:bg-background"
+            >
+                <SwitchIcon className="w-6 h-6 mr-4 text-primary" />
+                <span className="text-lg font-semibold text-text-primary">Switch Dashboard</span>
+            </button>
             {navItems.map(item => (
                 <button 
                     key={item.id}
@@ -50,7 +60,7 @@ const TeamPrincipleMorePage: React.FC<TeamPrincipleMorePageProps> = ({ onNavigat
                 onClick={onLogout}
                 className="w-full flex items-center p-4 text-left bg-surface rounded-lg border border-border text-danger hover:bg-danger/5"
             >
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 mr-4"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                <LogoutIcon className="w-6 h-6 mr-4" />
                 <span className="text-lg font-semibold">Logout</span>
             </button>
         </div>

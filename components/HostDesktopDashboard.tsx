@@ -12,11 +12,12 @@ import { MOCK_EVENTS } from '../constants';
 interface HostDesktopDashboardProps {
   user: User;
   onLogout: () => void;
+  onSwitchDashboard: () => void;
 }
 
 type HostView = 'home' | 'search' | 'media' | 'notifications' | 'messages' | 'manage-event';
 
-const HostDesktopDashboard: React.FC<HostDesktopDashboardProps> = ({ user, onLogout }) => {
+const HostDesktopDashboard: React.FC<HostDesktopDashboardProps> = ({ user, onLogout, onSwitchDashboard }) => {
   const [activeView, setActiveView] = useState<HostView>('home');
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
 
@@ -52,7 +53,7 @@ const HostDesktopDashboard: React.FC<HostDesktopDashboardProps> = ({ user, onLog
 
   return (
     <div className="flex h-screen w-screen bg-background">
-      <HostNavRail user={user} onLogout={onLogout} activeView={activeView} setActiveView={setActiveView} />
+      <HostNavRail user={user} onLogout={onLogout} activeView={activeView} setActiveView={setActiveView} onSwitchDashboard={onSwitchDashboard} />
       <main className="flex-1 h-screen overflow-y-auto">
         {renderContent()}
       </main>

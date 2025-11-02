@@ -14,7 +14,8 @@ import {
     TruckIcon,
     ShieldIcon,
     HomeIcon,
-    WrenchIcon
+    WrenchIcon,
+    SwitchIcon
 } from '../IconComponents';
 
 interface TeamPrincipleNavRailProps {
@@ -24,6 +25,7 @@ interface TeamPrincipleNavRailProps {
   setActiveView: (view: AllTeamPrincipleViews) => void;
   event: Event;
   className?: string;
+  onSwitchDashboard: () => void;
 }
 
 const navItems: { id: AllTeamPrincipleViews, label: string, icon: React.FC<{className?: string}> }[] = [
@@ -43,7 +45,7 @@ const navItems: { id: AllTeamPrincipleViews, label: string, icon: React.FC<{clas
     { id: 'incident-report', label: 'Incident Report', icon: AlertTriangleIcon },
 ];
 
-const TeamPrincipleNavRail: React.FC<TeamPrincipleNavRailProps> = ({ user, onLogout, activeView, setActiveView, event, className }) => {
+const TeamPrincipleNavRail: React.FC<TeamPrincipleNavRailProps> = ({ user, onLogout, activeView, setActiveView, event, className, onSwitchDashboard }) => {
   return (
     <nav className={`w-64 h-full bg-surface border-r border-border flex-col flex-shrink-0 ${className}`}>
       <div className="p-6 border-b border-border">
@@ -52,6 +54,13 @@ const TeamPrincipleNavRail: React.FC<TeamPrincipleNavRailProps> = ({ user, onLog
       </div>
 
       <div className="px-4 py-6 flex-grow overflow-y-auto">
+        <button 
+            onClick={onSwitchDashboard}
+            className="w-full mb-4 flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-md text-text-secondary bg-background hover:bg-border"
+        >
+            <SwitchIcon className="w-5 h-5 mr-2" />
+            Switch Dashboard
+        </button>
         <ul className="space-y-2">
             {navItems.map(item => (
                 <li key={item.id}>

@@ -15,6 +15,7 @@ import LogisticsTeamDashboard from './components/teams/LogisticsTeamDashboard';
 import SecurityTeamDashboard from './components/teams/SecurityTeamDashboard';
 import HospitalityTeamDashboard from './components/teams/HospitalityTeamDashboard';
 import TechnicalTeamDashboard from './components/teams/TechnicalTeamDashboard';
+import DashboardSwitcherModal from './components/common/DashboardSwitcherModal';
 
 
 const App: React.FC = () => {
@@ -22,6 +23,7 @@ const App: React.FC = () => {
   const [isLoginModalOpen, setLoginModalOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [showHostRoleSelection, setShowHostRoleSelection] = useState(false);
+  const [isDashboardSwitcherOpen, setDashboardSwitcherOpen] = useState(false);
 
   const handleLoginRequest = (user: User) => {
     if (user.role === Role.Host) {
@@ -32,6 +34,11 @@ const App: React.FC = () => {
       setLoginModalOpen(false);
     }
   };
+  
+  const handleDashboardSwitch = (role: string) => {
+    handleHostRoleSelected(role);
+    setDashboardSwitcherOpen(false);
+  }
 
   const handleHostRoleSelected = (subRole: string) => {
     if (subRole === 'University') {
@@ -101,17 +108,17 @@ const App: React.FC = () => {
       if (potentialTeamMember.teamType) {
           switch (potentialTeamMember.teamType) {
               case TeamType.Media:
-                  return <MediaTeamDashboard user={potentialTeamMember} onLogout={handleLogout} />;
+                  return <MediaTeamDashboard user={potentialTeamMember} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
               case TeamType.VendorManagement:
-                  return <VendorTeamDashboard user={potentialTeamMember} onLogout={handleLogout} />;
+                  return <VendorTeamDashboard user={potentialTeamMember} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
               case TeamType.Logistics:
-                  return <LogisticsTeamDashboard user={potentialTeamMember} onLogout={handleLogout} />;
+                  return <LogisticsTeamDashboard user={potentialTeamMember} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
               case TeamType.Security:
-                  return <SecurityTeamDashboard user={potentialTeamMember} onLogout={handleLogout} />;
+                  return <SecurityTeamDashboard user={potentialTeamMember} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
               case TeamType.Hospitality:
-                  return <HospitalityTeamDashboard user={potentialTeamMember} onLogout={handleLogout} />;
+                  return <HospitalityTeamDashboard user={potentialTeamMember} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
               case TeamType.Technical:
-                  return <TechnicalTeamDashboard user={potentialTeamMember} onLogout={handleLogout} />;
+                  return <TechnicalTeamDashboard user={potentialTeamMember} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
               default:
                   // Fallback for any unhandled team types
                   break; 
@@ -134,12 +141,12 @@ const App: React.FC = () => {
               </button>
             </div>
             <div className="hidden lg:block h-full">
-              <HostDesktopDashboard user={currentUser} onLogout={handleLogout} />
+              <HostDesktopDashboard user={currentUser} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />
             </div>
           </>
         );
       } else { // Team Principle dashboard is responsive
-        return <TeamPrincipleDashboard user={currentUser} onLogout={handleLogout} />;
+        return <TeamPrincipleDashboard user={currentUser} onLogout={handleLogout} onSwitchDashboard={() => setDashboardSwitcherOpen(true)} />;
       }
     }
       
@@ -179,6 +186,12 @@ const App: React.FC = () => {
         isOpen={isLoginModalOpen} 
         onClose={() => setLoginModalOpen(false)} 
         onLogin={handleLoginRequest} 
+      />
+       <DashboardSwitcherModal 
+        isOpen={isDashboardSwitcherOpen}
+        onClose={() => setDashboardSwitcherOpen(false)}
+        onSelectRole={handleDashboardSwitch}
+        onLogout={handleLogout}
       />
     </div>
   );

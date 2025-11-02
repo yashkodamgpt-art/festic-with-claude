@@ -439,3 +439,53 @@ export const MOCK_MESSAGES = [
     { id: 'msg-3', userName: 'Spring Fest Volunteers', userImage: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100', lastMessage: 'Your volunteer schedule is out.', time: '2d ago' },
     { id: 'msg-4', userName: 'Amalthea Queries', userImage: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100', lastMessage: 'Thanks for reaching out! We\'ll get back to you.', time: '3d ago' }
 ];
+
+// NEW MOCK DATA FOR TEAM DASHBOARDS
+
+// Logistics
+export const MOCK_INVENTORY_ITEMS = [
+  { id: 'item-1', name: 'Canopy (10x10ft)', quantity: 25, status: 'Available', location: 'Warehouse A' },
+  { id: 'item-2', name: 'Plastic Chairs', quantity: 500, status: 'In Use', location: 'Main Stage' },
+  { id: 'item-3', name: 'Barricades', quantity: 100, status: 'Available', location: 'Warehouse B' },
+  { id: 'item-4', name: 'Generator (5kW)', quantity: 4, status: 'Maintenance', location: 'Workshop' },
+];
+export const MOCK_LOGISTICS_TASKS = [
+    { id: 'task-1', title: 'Deploy barricades at main entrance', status: 'Done', assignee: 'Rajesh Kumar' },
+    { id: 'task-2', title: 'Set up 15 canopies for vendors', status: 'In Progress', assignee: 'Sunita Patel' },
+    { id: 'task-3', title: 'Transport sound system to main stage', status: 'To Do', assignee: 'Amit Singh' },
+    { id: 'task-4', title: 'Coordinate waste management bins', status: 'To Do', assignee: 'Priya Sharma' },
+];
+
+// Security
+export const MOCK_SECURITY_INCIDENTS = [
+    { id: 'inc-1', title: 'Minor Injury near Food Court', severity: 'Low', time: 'Oct 19, 4:30 PM', status: 'Resolved' },
+    { id: 'inc-2', title: 'Crowd control issue at Pronite entry', severity: 'High', time: 'Oct 19, 7:00 PM', status: 'In Progress' },
+    { id: 'inc-3', title: 'Lost Child Reported', severity: 'Medium', time: 'Oct 20, 1:00 PM', status: 'Resolved' },
+];
+export const MOCK_SECURITY_ROSTER = [
+    { id: 'rost-1', officer: 'Anil Kapoor', shift: 'Morning (8am - 4pm)', zone: 'Main Gate' },
+    { id: 'rost-2', officer: 'Priya Singh', shift: 'Morning (8am - 4pm)', zone: 'Stage A' },
+    { id: 'rost-3', officer: 'Rohan Mehta', shift: 'Evening (4pm - 12am)', zone: 'Main Gate' },
+    { id: 'rost-4', officer: 'Sonia Desai', shift: 'Evening (4pm - 12am)', zone: 'Vendor Area' },
+];
+
+// Hospitality
+export const MOCK_HOSPITALITY_GUESTS = [
+    { id: 'guest-1', name: 'Dr. APJ Abdul Kalam (Guest Speaker)', arrival: 'Oct 19, 10:00 AM', transport: 'Car #1', accommodation: 'VIP Suite 1', status: 'Checked In' },
+    { id: 'guest-2', name: 'Sunidhi Chauhan (Performer)', arrival: 'Oct 20, 2:00 PM', transport: 'Car #2', accommodation: 'VIP Suite 2', status: 'Confirmed' },
+];
+export const MOCK_CATERING_SCHEDULE = [
+    { id: 'cat-1', meal: 'Lunch for Volunteers', time: '1:00 PM', vendor: 'Campus Cafeteria', status: 'Delivered' },
+    { id: 'cat-2', meal: 'Dinner for VIPs', time: '8:00 PM', vendor: 'The Grand Hotel', status: 'Confirmed' },
+];
+
+// Technical
+export const MOCK_TECH_EQUIPMENT = [
+    { id: 'tech-1', name: 'Shure SM58 Mic', type: 'Audio', status: 'Working', location: 'Stage A' },
+    { id: 'tech-2', name: 'LED Par Light', type: 'Lighting', status: 'Faulty', location: 'Storage' },
+    { id: 'tech-3', name: 'BenQ Projector', type: 'Video', status: 'In Use', location: 'Auditorium' },
+];
+export const MOCK_TECH_ISSUES = [
+    { id: 'iss-1', title: 'Stage B left speaker not working', priority: 'High', status: 'Open', reportedBy: 'Event Crew' },
+    { id: 'iss-2', title: 'Flickering light on main stage', priority: 'Medium', status: 'In Progress', reportedBy: 'Anil Kapoor' },
+];
